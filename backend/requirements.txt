@@ -1,0 +1,32 @@
+# FastAPI & Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# PDF Processing
+pypdf2==3.0.1
+pdfplumber==0.10.3
+
+# Database
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+
+# Redis
+redis==5.0.1
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# ML / NLP - BERT, RAG, Vector Embeddings (FAISS; Pinecone optional via pip install pinecone-client)
+sentence-transformers==2.2.2
+faiss-cpu==1.7.4
+torch>=2.0.0
+numpy>=1.24.0
+
+# Memory Layer (Mem0)
+mem0ai>=0.1.0
+
+# Utilities
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
