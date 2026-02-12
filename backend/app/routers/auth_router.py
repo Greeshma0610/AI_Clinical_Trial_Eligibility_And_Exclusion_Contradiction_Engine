@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
-from app.database import get_db
+from app.database import get_db, init_db
 from app.auth import (
     get_user_by_email,
     verify_password,
@@ -19,19 +19,28 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/register", response_model=UserResponse)
 def register(user_in: UserCreate, db: Session = Depends(get_db)):
     """Register a new user."""
-    if get_user_by_email(db, user_in.email):
-        raise HTTPException(
-            status_code=400, detail="Email already registered"
+    try:
+        init_db()
+        if get_user_by_email(db, user_in.email):
+            raise HTTPException(
+                status_code=400, detail="Email already registered"
+            )
+        user = User(
+            email=user_in.email,
+            hashed_password=get_password_hash(user_in.password),
+            full_name=user_in.full_name,
         )
-    user = User(
-        email=user_in.email,
-        hashed_password=get_password_hash(user_in.password),
-        full_name=user_in.full_name,
-    )
-    db.add(user)
-    db.commit()
-    db.refresh(user)
-    return user
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+        return user
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Registration failed: {str(e)}",
+        )
 
 
 @router.post("/login", response_model=Token)
