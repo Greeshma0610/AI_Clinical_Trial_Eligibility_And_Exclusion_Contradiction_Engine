@@ -2,5 +2,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/((?!assets/|_next/|favicon\\.ico|.*\\.(js|css|ico|png|svg|woff2?|ttf|eot)).*)", "destination": "/index.html" }
+  ]
 }
